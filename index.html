@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solares | O Futuro da Energia Inteligente</title>
+    <!-- SEO -->
+    <meta name="description" content="Simule seu sistema solar, reduza sua conta de energia em até 95% e adote um futuro mais sustentável com a Solares.">
+    <!-- Tailwind via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            200: '#fed7aa',
+                            300: '#fdba74',
+                            400: '#fb923c',
+                            500: '#f97316', // Laranja vibrante
+                            600: '#ea580c',
+                            700: '#c2410c',
+                            800: '#9a3412',
+                            900: '#7c2d12',
+                        },
+                        dark: {
+                            DEFAULT: '#09090b', // Zinc 950
+                            100: '#18181b', // Zinc 900
+                            200: '#27272a', // Zinc 800
+                            300: '#3f3f46', // Zinc 700
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "url('https://images.unsplash.com/photo-1509391366360-1e97f52cefd3?q=80&w=2670&auto=format&fit=crop')",
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-dark text-gray-300 antialiased selection:bg-primary-500 selection:text-white overflow-x-hidden">
+
+    <!-- Navegação -->
+    <nav class="fixed w-full z-50 transition-all duration-300 border-b border-transparent" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-2 text-white group">
+                <i class="ph-fill ph-sun text-4xl text-primary-500 group-hover:rotate-90 transition-transform duration-500"></i>
+                <span class="font-heading font-bold text-2xl tracking-tight">Solares.</span>
+            </a>
+            
+            <div class="hidden md:flex items-center gap-8 font-medium">
+                <a href="#beneficios" class="hover:text-primary-400 transition-colors">Benefícios</a>
+                <a href="#produtos" class="hover:text-primary-400 transition-colors">Produtos</a>
+                <a href="#projetos" class="hover:text-primary-400 transition-colors">Projetos</a>
+                <a href="#calculadora" class="hover:text-primary-400 transition-colors">Calculadora</a>
+            </div>
+            
+            <a href="#orcamento" class="hidden md:inline-flex items-center gap-2 bg-primary-600 hover:bg-primary-500 text-white px-6 py-2.5 rounded-full font-medium transition-all transform hover:scale-105 shadow-[0_0_20px_rgba(249,115,22,0.3)]">
+                Gerar Orçamento
+                <i class="ph-bold ph-arrow-right"></i>
+            </a>
+
+            <button class="md:hidden text-2xl text-white" id="mobile-menu-btn">
+                <i class="ph ph-list"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="md:hidden absolute top-full left-0 w-full bg-dark-100 border-t border-white/10 hidden flex-col border-b shadow-2xl" id="mobile-menu">
+            <a href="#beneficios" class="px-6 py-4 border-b border-white/5 hover:bg-white/5 text-white menu-link">Benefícios</a>
+            <a href="#produtos" class="px-6 py-4 border-b border-white/5 hover:bg-white/5 text-white menu-link">Produtos</a>
+            <a href="#projetos" class="px-6 py-4 border-b border-white/5 hover:bg-white/5 text-white menu-link">Projetos</a>
+            <a href="#calculadora" class="px-6 py-4 border-b border-white/5 hover:bg-white/5 text-white menu-link">Calculadora</a>
+            <a href="#orcamento" class="px-6 py-4 hover:bg-white/5 text-primary-400 font-medium menu-link">Gerar Orçamento</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center pt-24 overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-hero-pattern bg-cover bg-center bg-no-repeat scale-105 transform hover:scale-110 transition-transform duration-[30s]"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-dark via-dark/90 to-dark/30"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-dark via-transparent to-transparent"></div>
+        </div>
+
+        <!-- Blobs decorativos no Hero -->
+        <div class="blob pointer-events-none opacity-20 -top-24 -left-24" style="width: 600px; height: 600px;"></div>
+        <div class="blob pointer-events-none opacity-10 bottom-0 -right-24" style="width: 400px; height: 400px; background: rgba(251, 146, 60, 0.2);"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10 w-full mb-12 text-center lg:text-left">
+            <div id="hero-content" class="max-w-4xl mx-auto lg:mx-0" data-aos="fade-up" data-aos-duration="1200">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/10 bg-white/5 text-zinc-300 mb-6 text-xs sm:text-sm shadow-sm backdrop-blur-md">
+                    <span class="relative flex h-2 w-2">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-400 opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-2 w-2 bg-primary-500"></span>
+                    </span>
+                    Tecnologia Solar de Próxima Geração
+                </div>
+                <h1 class="text-5xl sm:text-6xl md:text-8xl font-heading font-bold text-white leading-[1.05] tracking-tight mb-6 md:mb-8">
+                    Domine o <span class="text-primary-500">Sol</span>,<br class="hidden sm:block">Mude o <span class="text-primary-500">Futuro</span>.
+                </h1>
+                <p class="text-base sm:text-lg md:text-xl text-zinc-400 mb-8 md:mb-10 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-light">
+                    Chega de faturas abusivas. Una alta tecnologia e sustentabilidade para zerar seus custos energéticos hoje mesmo.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
+                    <a href="#calculadora" class="inline-flex justify-center items-center gap-3 bg-white text-zinc-950 hover:bg-zinc-200 px-8 py-3.5 rounded-xl font-medium transition-all text-base md:text-lg group">
+                        <i class="ph-bold ph-calculator text-xl group-hover:scale-110 transition-transform"></i>
+                        Simular Economia
+                    </a>
+                    <a href="#orcamento" class="inline-flex justify-center items-center gap-3 bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-white hover:bg-zinc-800 px-8 py-3.5 rounded-xl font-medium transition-all text-base md:text-lg">
+                        Solicitar Proposta
+                    </a>
+                </div>
+            </div>
+            
+            <div class="mt-16 md:mt-24 flex flex-wrap justify-center lg:justify-start items-center gap-6 md:gap-10 text-xs sm:text-sm text-gray-400 font-medium">
+                <div class="flex items-center gap-2" data-aos="fade-up" data-aos-delay="200">
+                    <i class="ph-fill ph-check-circle text-primary-500 text-lg md:text-xl"></i>
+                    <span>Instalação Padrão Prime</span>
+                </div>
+                <div class="flex items-center gap-2" data-aos="fade-up" data-aos-delay="300">
+                    <i class="ph-fill ph-shield-check text-primary-500 text-lg md:text-xl"></i>
+                    <span>Até 25 Anos de Garantia</span>
+                </div>
+                <div class="flex items-center gap-2" data-aos="fade-up" data-aos-delay="400">
+                    <i class="ph-fill ph-bank text-primary-500 text-lg md:text-xl"></i>
+                    <span>Financiamento Facilitado</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce z-10">
+            <a href="#beneficios" class="text-gray-500 hover:text-white transition-colors">
+                <i class="ph ph-arrow-down text-3xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Benefícios Section -->
+    <section id="beneficios" class="section-padding relative bg-dark reveal">
+        <!-- Blobs decorativos -->
+        <div class="blob -top-24 -right-24 opacity-20"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-20" data-aos="fade-up">
+                <h2 class="text-primary-500 font-medium mb-3 tracking-wider uppercase text-sm">Por que Energia Solar?</h2>
+                <h3 class="text-4xl md:text-5xl font-heading font-bold text-white mb-6">Investimento com retorno garantido</h3>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg">A energia solar vai muito além da economia. É um ativo de alto valor que transforma sua casa ou empresa.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="feature-card p-6 rounded-2xl border border-white/5 transition-all duration-300 group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-12 h-12 rounded-xl bg-primary-500/10 border border-primary-500/20 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+                        <i class="ph-fill ph-piggy-bank text-2xl text-primary-500"></i>
+                    </div>
+                    <h4 class="text-lg font-medium text-white mb-2">Economia Imensa</h4>
+                    <p class="text-zinc-400 text-sm leading-relaxed">Reduza sua fatura de energia imediatamente em até 95%, fugindo dos aumentos tarifários.</p>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="feature-card p-6 rounded-2xl border border-white/5 transition-all duration-300 group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-12 h-12 rounded-xl bg-primary-500/10 border border-primary-500/20 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+                        <i class="ph-fill ph-house-line text-2xl text-primary-500"></i>
+                    </div>
+                    <h4 class="text-lg font-medium text-white mb-2">Valorização do Imóvel</h4>
+                    <p class="text-zinc-400 text-sm leading-relaxed">Imóveis com sistema solar instalado valorizam em média de 3% a 6% do seu valor.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="feature-card p-6 rounded-2xl border border-white/5 transition-all duration-300 group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-12 h-12 rounded-xl bg-primary-500/10 border border-primary-500/20 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+                        <i class="ph-fill ph-leaf text-2xl text-primary-500"></i>
+                    </div>
+                    <h4 class="text-lg font-medium text-white mb-2">Sustentabilidade</h4>
+                    <p class="text-zinc-400 text-sm leading-relaxed">Energia 100% limpa. Contribua ativamente para a redução da emissão de CO2 no planeta.</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="feature-card p-6 rounded-2xl border border-white/5 transition-all duration-300 group" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-12 h-12 rounded-xl bg-primary-500/10 border border-primary-500/20 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+                        <i class="ph-fill ph-wrench text-2xl text-primary-500"></i>
+                    </div>
+                    <h4 class="text-lg font-medium text-white mb-2">Baixa Manutenção</h4>
+                    <p class="text-zinc-400 text-sm leading-relaxed">Sistemas projetados para durar décadas, com necessidade mínima de manutenções.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Produtos Section -->
+    <section id="produtos" class="section-padding relative bg-dark">
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-20" data-aos="fade-up">
+                <h2 class="text-primary-500 font-medium mb-3 tracking-wider uppercase text-sm">Tecnologia de Ponta</h2>
+                <h3 class="text-4xl md:text-5xl font-heading font-bold text-white mb-6">Equipamentos Ultra-Eficientes</h3>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg">Trabalhamos apenas com as marcas líderes globais para garantir a máxima geração de energia e durabilidade do seu sistema.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Produto 1 -->
+                <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden hover:border-zinc-700 transition-all duration-300 group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-56 overflow-hidden relative">
+                        <img src="solar_panel_premium_1773685414796.png" alt="Painel Solar Premium" class="w-full h-full object-cover">
+                        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-dark to-transparent pt-12 pb-4 px-6 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <span class="text-white text-xs font-semibold tracking-wider">TECNOLOGIA MONOCRISTALINA</span>
+                        </div>
+                    <div class="p-8">
+                        <h4 class="text-xl font-heading font-bold text-white mb-2">Módulos Fotovoltaicos N-Type</h4>
+                        <p class="text-gray-400 text-sm mb-6 leading-relaxed">Alta performance mesmo em dias nublados, com eficiência recorde acima de 22.5%.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-primary-400 font-bold text-lg">Topo de Linha</span>
+                            <div class="flex gap-1">
+                                <i class="ph-fill ph-star text-primary-500"></i>
+                                <i class="ph-fill ph-star text-primary-500"></i>
+                                <i class="ph-fill ph-star text-primary-500"></i>
+                                <i class="ph-fill ph-star text-primary-500"></i>
+                                <i class="ph-fill ph-star text-primary-500"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 2 -->
+                <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden hover:border-zinc-700 transition-all duration-300 group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-56 overflow-hidden relative">
+                        <img src="hybrid_inverter_modern_1773685431291.png" alt="Inversor Híbrido" class="w-full h-full object-cover">
+                        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-dark to-transparent pt-12 pb-4 px-6 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <span class="text-white text-xs font-semibold tracking-wider uppercase">IA Integrada</span>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h4 class="text-xl font-heading font-bold text-white mb-2">Inversores Inteligentes</h4>
+                        <p class="text-zinc-400 text-sm mb-6 leading-relaxed">Conversão otimizada com monitoramento via App em tempo real e suporte a baterias.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-primary-400 font-bold text-sm tracking-wide">IA Ready</span>
+                            <div class="flex gap-1">
+                                <i class="ph-fill ph-star text-primary-500 text-sm"></i>
+                                <i class="ph-fill ph-star text-primary-500 text-sm"></i>
+                                <i class="ph-fill ph-star text-primary-500 text-sm"></i>
+                                <i class="ph-fill ph-star text-primary-500 text-sm"></i>
+                                <i class="ph-fill ph-star text-primary-500 text-sm"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 3 -->
+                <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden hover:border-zinc-700 transition-all duration-300 group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="h-56 overflow-hidden relative">
+                        <img src="solar_lithium_battery_1773685448050.png" alt="Bateria de Lítio" class="w-full h-full object-cover">
+                        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-dark to-transparent pt-12 pb-4 px-6 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <span class="text-white text-xs font-semibold tracking-wider uppercase">Independência 24h</span>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h4 class="text-xl font-heading font-bold text-white mb-2">Sistemas de Armazenamento</h4>
+                        <p class="text-zinc-400 text-sm mb-6 leading-relaxed">Baterias de Lítio (LiFePO4) para energia ininterrupta e segurança máxima.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-primary-400 font-bold text-sm tracking-wide">Long Life</span>
+                            <div class="flex gap-1">
+                                <i class="ph-fill ph-star text-primary-500 text-sm"></i>
+                                <i class="ph-fill ph-star text-primary-500 text-sm"></i>
+                                <i class="ph-fill ph-star text-primary-500 text-sm"></i>
+                                <i class="ph-fill ph-star text-primary-500 text-sm"></i>
+                                <i class="ph-fill ph-star text-primary-500 text-sm"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="calculadora" class="section-padding relative bg-dark-100 reveal">
+        <div class="blob -bottom-48 -left-48 opacity-10"></div>
+        <div class="absolute right-0 bottom-0 w-full h-[500px] bg-gradient-to-t from-dark to-transparent z-0 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="flex flex-col lg:flex-row gap-16 items-center">
+                <!-- Texts -->
+                <div class="w-full lg:w-5/12" data-aos="fade-right">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-zinc-800 bg-white/5 text-primary-400 mb-6 text-xs uppercase tracking-widest font-semibold shadow-sm backdrop-blur-md">
+                        <i class="ph-bold ph-calculator"></i>
+                        IA Financeira
+                    </div>
+                    <h3 class="text-4xl md:text-5xl font-heading font-bold text-white mb-6 leading-[1.1] tracking-tight">Descubra o tamanho da sua economia.</h3>
+                    <p class="text-zinc-400 text-lg mb-8 leading-relaxed">
+                        Use nossa calculadora inteligente para estimar o potencial do seu sistema solar. Descubra quanto você pode economizar nos próximos 25 anos.
+                    </p>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start gap-3">
+                            <i class="ph-fill ph-check-circle text-primary-500 text-xl mt-1"></i>
+                            <span class="text-zinc-300">Cálculo de potência ideal em kWp</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="ph-fill ph-check-circle text-primary-500 text-xl mt-1"></i>
+                            <span class="text-zinc-300">Estimativa de investimento inicial</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="ph-fill ph-check-circle text-primary-500 text-xl mt-1"></i>
+                            <span class="text-zinc-300">Payback (Tempo de retorno)</span>
+                        </li>
+                    </ul>
+
+                    <p class="text-xs text-zinc-500 italic">* Valores baseados na insolação média nacional e podem variar.</p>
+                </div>
+
+                <!-- Calculator Body -->
+                <div class="w-full lg:w-7/12" data-aos="fade-left">
+                    <div class="bg-zinc-950 border border-zinc-800 rounded-3xl p-6 md:p-10 relative shadow-[0_20px_60px_-15px_rgba(0,0,0,0.5)] overflow-hidden">
+                        
+                        <div class="relative z-10">
+                            <label class="block text-zinc-400 font-medium mb-3 text-sm tracking-wide uppercase">Sua média de consumo mensal</label>
+                            
+                            <div class="flex items-center gap-3 md:gap-4 mb-6 md:mb-8">
+                                <span class="text-2xl md:text-3xl font-bold text-primary-400 font-heading">R$</span>
+                                <input type="number" id="bill-input" value="500" class="w-full bg-transparent border-b-2 border-white/20 focus:border-primary-500 text-3xl sm:text-4xl md:text-5xl font-extrabold text-white font-heading px-1 md:px-2 py-1 md:py-2 outline-none transition-colors" />
+                            </div>
+
+                            <div class="mb-8 md:mb-10">
+                                <input type="range" id="bill-slider" min="100" max="5000" step="50" value="500" class="calculator-range w-full">
+                                <div class="flex justify-between text-[10px] md:text-xs text-gray-500 mt-2 font-medium">
+                                    <span>R$ 100</span>
+                                    <span>R$ 5.000+</span>
+                                </div>
+                            </div>
+
+                            <!-- Results Dashboard -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-zinc-800 pt-8" id="results-loader">
+                                <div class="bg-zinc-900 border border-zinc-800 p-5 rounded-2xl relative overflow-hidden group hover:border-zinc-700 transition-colors">
+                                    <p class="text-zinc-500 text-xs font-semibold uppercase tracking-wider mb-2">Sistema Sugerido</p>
+                                    <h4 class="text-2xl md:text-3xl font-heading font-bold text-white relative z-10 block" id="res-power">--</h4>
+                                </div>
+                                
+                                <div class="bg-zinc-900 border border-zinc-800 p-5 rounded-2xl relative overflow-hidden group hover:border-zinc-700 transition-colors">
+                                    <p class="text-zinc-500 text-xs font-semibold uppercase tracking-wider mb-2">Econ. 1º Ano</p>
+                                    <h4 class="text-2xl md:text-3xl font-heading font-bold text-green-500 relative z-10 block" id="res-savings-yearly">--</h4>
+                                </div>
+
+                                <div class="bg-zinc-900 border border-zinc-800 p-5 rounded-2xl relative overflow-hidden group hover:border-zinc-700 transition-colors">
+                                    <p class="text-zinc-500 text-xs font-semibold uppercase tracking-wider mb-2">Payback</p>
+                                    <h4 class="text-2xl md:text-3xl font-heading font-bold text-white relative z-10 block" id="res-payback">--</h4>
+                                </div>
+
+                                <div class="bg-zinc-900 border border-primary-500/30 p-5 rounded-2xl relative overflow-hidden group col-span-1 sm:col-span-2 shadow-[inset_0_0_20px_rgba(249,115,22,0.05)]">
+                                    <div class="absolute right-[-10px] top-[-10px] opacity-[0.03]">
+                                        <i class="ph-fill ph-trend-up text-9xl text-white"></i>
+                                    </div>
+                                    <p class="text-primary-400 text-xs font-semibold uppercase tracking-wider mb-2 relative z-10">Retorno em 25 anos</p>
+                                    <h4 class="text-3xl md:text-5xl font-heading font-bold text-white relative z-10 block tracking-tight" id="res-savings-total">--</h4>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-8">
+                                <button onclick="window.location.href='#orcamento'" class="w-full bg-white text-zinc-950 font-medium px-6 py-4 rounded-xl transition-all hover:bg-zinc-200 text-sm md:text-base border border-transparent hover:border-zinc-300">
+                                    Quero este resultado
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Como Funciona Section -->
+    <section id="como-funciona" class="section-padding relative bg-dark">
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-20" data-aos="fade-up">
+                <h2 class="text-primary-500 font-medium mb-3 tracking-wider uppercase text-sm">O Processo</h2>
+                <h3 class="text-4xl md:text-5xl font-heading font-bold text-white">Simples e Transparente</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+                <!-- Connecting Line -->
+                <div class="hidden md:block absolute top-12 left-[10%] w-[80%] h-0.5 bg-gradient-to-r from-primary-500/0 via-primary-500/50 to-primary-500/0 -z-10"></div>
+
+                <!-- Step 1 -->
+                <div class="text-center relative group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 mx-auto bg-zinc-900 border border-zinc-800 group-hover:border-primary-500/50 rounded-2xl flex items-center justify-center mb-6 transition-all duration-300 shadow-lg group-hover:shadow-[0_0_20px_rgba(249,115,22,0.15)] group-hover:-translate-y-1">
+                        <span class="text-xl font-heading font-bold text-zinc-500 group-hover:text-primary-500 transition-colors">1</span>
+                    </div>
+                    <h4 class="text-lg font-heading font-bold text-white mb-2">Análise Gratuita</h4>
+                    <p class="text-zinc-400 text-sm">Avaliamos sua conta de luz e o local de instalação para desenhar o projeto ideal para seu consumo atual e futuro.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="text-center relative group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 mx-auto bg-zinc-900 border border-zinc-800 group-hover:border-primary-500/50 rounded-2xl flex items-center justify-center mb-6 transition-all duration-300 shadow-lg group-hover:shadow-[0_0_20px_rgba(249,115,22,0.15)] group-hover:-translate-y-1">
+                        <span class="text-xl font-heading font-bold text-zinc-500 group-hover:text-primary-500 transition-colors">2</span>
+                    </div>
+                    <h4 class="text-lg font-heading font-bold text-white mb-2">Projeto Engenharia</h4>
+                    <p class="text-zinc-400 text-sm">Nossos engenheiros elaboram o projeto executivo e tratam da aprovação junto à concessionária da sua região.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="text-center relative group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 mx-auto bg-zinc-900 border border-zinc-800 group-hover:border-primary-500/50 rounded-2xl flex items-center justify-center mb-6 transition-all duration-300 shadow-lg group-hover:shadow-[0_0_20px_rgba(249,115,22,0.15)] group-hover:-translate-y-1">
+                        <span class="text-xl font-heading font-bold text-zinc-500 group-hover:text-primary-500 transition-colors">3</span>
+                    </div>
+                    <h4 class="text-lg font-heading font-bold text-white mb-2">Instalação Expressa</h4>
+                    <p class="text-zinc-400 text-sm">Equipe técnica certificada realiza a instalação de forma limpa e segura em um prazo de 1 a 3 dias úteis.</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="text-center relative group" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-16 h-16 mx-auto bg-zinc-900 border border-zinc-800 group-hover:border-primary-500/50 rounded-2xl flex items-center justify-center mb-6 transition-all duration-300 shadow-lg group-hover:shadow-[0_0_20px_rgba(249,115,22,0.15)] group-hover:-translate-y-1">
+                        <span class="text-xl font-heading font-bold text-zinc-500 group-hover:text-primary-500 transition-colors">4</span>
+                    </div>
+                    <h4 class="text-lg font-heading font-bold text-white mb-2">Conexão & Economia</h4>
+                    <p class="text-zinc-400 text-sm">Após a vistoria, o sistema é ativado. Você passa a monitorar tudo pelo app e sua conta já vem reduzida.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projetos Realizados Section -->
+    <section id="projetos" class="section-padding relative bg-dark-100 border-t border-zinc-900 border-b">
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6" data-aos="fade-up">
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-zinc-800 bg-white/5 text-primary-400 mb-6 text-xs uppercase tracking-widest font-semibold shadow-sm backdrop-blur-md">
+                        <i class="ph-bold ph-star"></i>
+                        Portfolio
+                    </div>
+                    <h3 class="text-4xl md:text-5xl font-heading font-bold text-white tracking-tight leading-[1.1]">Casos de Sucesso em <span class="text-primary-500">Todo o Brasil</span></h3>
+                </div>
+                <div class="flex gap-4">
+                    <button class="w-12 h-12 rounded-xl border border-zinc-800 bg-zinc-900 flex items-center justify-center text-white hover:bg-zinc-800 transition-all">
+                        <i class="ph-bold ph-caret-left"></i>
+                    </button>
+                    <button class="w-12 h-12 rounded-xl border border-zinc-800 bg-zinc-900 flex items-center justify-center text-white hover:bg-zinc-800 transition-all">
+                        <i class="ph-bold ph-caret-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Projeto 1 -->
+                <div class="relative group h-[500px] rounded-2xl overflow-hidden cursor-pointer border border-zinc-800" onclick="openModal('projeto-residencial')" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="project_residential_rooftop_1773685464032.png" alt="Residência Sustentável" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/40 to-transparent"></div>
+                    <div class="absolute inset-x-0 bottom-0 p-8">
+                        <span class="text-primary-500 font-semibold text-[10px] uppercase tracking-widest mb-2 block">Residencial</span>
+                        <h4 class="text-2xl font-heading font-bold text-white mb-2 group-hover:text-primary-400 transition-colors">Mansão Green Hills</h4>
+                        <p class="text-zinc-400 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 line-clamp-2">Redução de R$ 2.400/mês para apenas a taxa mínima. Sistema com 24 painéis N-Type.</p>
+                        <div class="mt-4 flex items-center gap-2 text-white text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+                            View Case <i class="ph-bold ph-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projeto 2 -->
+                <div class="relative group h-[500px] rounded-2xl overflow-hidden cursor-pointer border border-zinc-800" onclick="openModal('projeto-industrial')" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="project_industrial_plant_1773685481681.png" alt="Parque Industrial" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/40 to-transparent"></div>
+                    <div class="absolute inset-x-0 bottom-0 p-8">
+                        <span class="text-primary-500 font-semibold text-[10px] uppercase tracking-widest mb-2 block">Industrial</span>
+                        <h4 class="text-2xl font-heading font-bold text-white mb-2 group-hover:text-primary-400 transition-colors">Logística TransGlobal</h4>
+                        <p class="text-zinc-400 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 line-clamp-2">Planta solar de 150 kWp fornecendo energia 100% limpa para toda a operação logística.</p>
+                        <div class="mt-4 flex items-center gap-2 text-white text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+                            View Case <i class="ph-bold ph-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projeto 3 -->
+                <div class="relative group h-[500px] rounded-2xl overflow-hidden cursor-pointer border border-zinc-800" onclick="openModal('projeto-comercial')" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="project_carport_solar_1773685496419.png" alt="Carport Solar" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/40 to-transparent"></div>
+                    <div class="absolute inset-x-0 bottom-0 p-8">
+                        <span class="text-primary-500 font-semibold text-[10px] uppercase tracking-widest mb-2 block">Comercial</span>
+                        <h4 class="text-2xl font-heading font-bold text-white mb-2 group-hover:text-primary-400 transition-colors">E-Station Offices</h4>
+                        <p class="text-zinc-400 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 line-clamp-2">Estacionamento solar com carregamento para veículos elétricos integrado. Arquitetura passiva.</p>
+                        <div class="mt-4 flex items-center gap-2 text-white text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+                            View Case <i class="ph-bold ph-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="orcamento" class="section-padding relative bg-dark border-t border-zinc-900">
+        <div class="max-w-5xl mx-auto px-6 relative z-10">
+            <div class="bg-zinc-950 border border-zinc-800 p-8 md:p-12 rounded-[24px] shadow-2xl relative overflow-hidden" data-aos="zoom-in">
+
+                <div class="text-center mb-10 relative z-10">
+                    <h3 class="text-3xl md:text-5xl font-heading font-bold text-white tracking-tight">Proposta Comercial</h3>
+                    <p class="text-zinc-400 mt-2 text-sm md:text-base">Dê o primeiro passo para sua independência energética.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-stretch relative z-10">
+                    <!-- Form Side -->
+                    <div class="w-full flex-1">
+                        <form id="quote-form" onsubmit="event.preventDefault(); submitForm();" class="space-y-4 md:space-y-5 h-full flex flex-col justify-between">
+                            <div class="space-y-1.5">
+                                <label class="block text-[10px] uppercase font-bold text-zinc-500 tracking-widest pl-1">Seu Nome</label>
+                                <input type="text" id="name-input" required class="w-full bg-zinc-900/50 border border-zinc-800 focus:border-primary-500/50 rounded-xl px-4 py-3 text-white outline-none transition-all text-sm font-sans focus:ring-1 focus:ring-primary-500/30 placeholder-zinc-700" placeholder="Nome completo">
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-[10px] uppercase font-bold text-zinc-500 tracking-widest pl-1">WhatsApp</label>
+                                <input type="tel" id="quote-phone" required class="w-full bg-zinc-900/50 border border-zinc-800 focus:border-primary-500/50 rounded-xl px-4 py-3 text-white outline-none transition-all text-sm font-sans focus:ring-1 focus:ring-primary-500/30 placeholder-zinc-700" placeholder="(11) 90000-0000">
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="space-y-1.5">
+                                    <label class="block text-[10px] uppercase font-bold text-zinc-500 tracking-widest pl-1">Média Fatura (R$)</label>
+                                    <input type="number" id="quote-bill" required class="w-full bg-zinc-900/50 border border-zinc-800 focus:border-primary-500/50 rounded-xl px-4 py-3 text-white outline-none transition-all text-sm font-sans focus:ring-1 focus:ring-primary-500/30 placeholder-zinc-700" placeholder="500">
+                                </div>
+                                <div class="space-y-1.5">
+                                    <label class="block text-[10px] uppercase font-bold text-zinc-500 tracking-widest pl-1">CEP (Local)</label>
+                                    <input type="text" id="quote-cep" required class="w-full bg-zinc-900/50 border border-zinc-800 focus:border-primary-500/50 rounded-xl px-4 py-3 text-white outline-none transition-all text-sm font-sans focus:ring-1 focus:ring-primary-500/30 placeholder-zinc-700" placeholder="00000-000">
+                                </div>
+                            </div>
+                            <button type="submit" id="submit-btn" class="w-full bg-white text-zinc-950 hover:bg-zinc-200 font-bold text-sm px-6 py-4 rounded-xl transition-all flex justify-center items-center gap-2 mt-auto">
+                                <span>Solicitar Proposta Completa</span>
+                                <i class="ph-bold ph-arrow-right"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Mini Budget Side -->
+                    <div id="mini-budget" class="bg-zinc-900/30 border border-zinc-800 rounded-2xl p-6 relative w-full h-full flex flex-col justify-between">
+                        <div class="absolute right-0 top-0 w-32 h-32 bg-primary-500/10 blur-[50px] pointer-events-none rounded-full"></div>
+                        
+                        <div>
+                            <div class="flex items-center justify-between mb-6 pb-2 border-b border-zinc-800">
+                                <span class="text-zinc-500 font-bold tracking-widest uppercase text-[10px]">Resumo do Projeto</span>
+                                <i class="ph-fill ph-lightning text-xl text-primary-500/50"></i>
+                            </div>
+                            
+                            <div class="space-y-4 text-sm mt-4 relative z-10">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-zinc-400">Sistema sugerido:</span>
+                                    <span class="text-white font-heading font-bold" id="summary-power">0,00 kWp</span>
+                                </div>
+                                <div class="flex justify-between items-center bg-green-500/5 -mx-2 px-2 py-1 rounded-md border-l-2 border-green-500/50">
+                                    <span class="text-zinc-400">Economia p/ mês:</span>
+                                    <span class="text-green-400 font-heading font-bold" id="summary-savings">R$ 0,00</span>
+                                </div>
+                                <div class="flex justify-between items-center bg-primary-500/5 -mx-2 px-2 py-1.5 rounded-md border border-primary-500/10">
+                                    <span class="text-primary-400 text-xs font-semibold uppercase tracking-widest">Investimento Est.</span>
+                                    <span class="text-white font-heading font-bold text-lg" id="summary-invest">R$ 0,00</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8">
+                            <a href="#" id="whatsapp-cta" target="_blank" class="w-full bg-zinc-800 hover:bg-zinc-700 border border-zinc-700/50 text-white font-medium text-sm px-6 py-3.5 rounded-xl transition-all shadow-xl flex justify-center items-center gap-2">
+                                <i class="ph-fill ph-whatsapp-logo text-lg text-green-500"></i>
+                                Enviar p/ WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="success-msg" class="hidden mt-6 bg-green-500/10 border border-green-500/20 text-green-400 p-4 rounded-xl text-center text-sm font-medium items-center justify-center gap-2">
+                    <i class="ph-fill ph-check-circle text-lg"></i>
+                    Dados enviados! Mencionaremos via WhatsApp.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-zinc-950 pt-20 pb-10 border-t border-zinc-900 relative z-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
+                <!-- Branding -->
+                <div class="md:col-span-4">
+                    <a href="#" class="flex items-center gap-2 text-white mb-6">
+                        <i class="ph-fill ph-sun text-4xl text-primary-500"></i>
+                        <span class="font-heading font-bold text-3xl tracking-tight">Solares.</span>
+                    </a>
+                    <p class="text-zinc-400 mb-8 max-w-sm text-sm">Especialistas na transição energética inteligente. Tecnologia de ponta aliada à sustentabilidade.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-white hover:text-primary-500 hover:border-primary-500/50 transition-all shadow-sm"><i class="ph-fill ph-instagram-logo text-xl"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-white hover:text-primary-500 hover:border-primary-500/50 transition-all shadow-sm"><i class="ph-fill ph-facebook-logo text-xl"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-white hover:text-primary-500 hover:border-primary-500/50 transition-all shadow-sm"><i class="ph-fill ph-linkedin-logo text-xl"></i></a>
+                    </div>
+                </div>
+
+                <!-- Links -->
+                <div class="md:col-span-3">
+                    <h4 class="text-white font-heading font-bold text-lg mb-6">Navegação</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#beneficios" class="text-zinc-400 hover:text-white transition-colors text-sm">Benefícios da Solar</a></li>
+                        <li><a href="#calculadora" class="text-zinc-400 hover:text-white transition-colors text-sm">Calculadora de Economia</a></li>
+                        <li><a href="#como-funciona" class="text-zinc-400 hover:text-white transition-colors text-sm">Processo de Instalação</a></li>
+                        <li><a href="#orcamento" class="text-zinc-400 hover:text-white transition-colors text-sm">Peça seu Orçamento</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contato -->
+                <div class="md:col-span-5">
+                    <h4 class="text-white font-heading font-bold text-lg mb-6">Contato Exclusivo</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center shrink-0">
+                                <i class="ph-fill ph-whatsapp-logo text-xl text-primary-500"></i>
+                            </div>
+                            <div>
+                                <p class="text-zinc-500 text-xs uppercase tracking-widest font-semibold mb-1">WhatsApp (Vendas & Suporte)</p>
+                                <a href="#" class="text-white text-lg font-medium hover:text-primary-400 transition-colors">+55 (00) 90000-0000</a>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center shrink-0">
+                                <i class="ph-fill ph-map-pin text-xl text-primary-500"></i>
+                            </div>
+                            <div>
+                                <p class="text-zinc-500 text-xs uppercase tracking-widest font-semibold mb-1">Escritório Central</p>
+                                <p class="text-white text-sm">Av. das Nações Unidas, 1000 - São Paulo, SP</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-zinc-900 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-zinc-500 text-sm">&copy; 2026 Solares Energia. Todos os direitos reservados.</p>
+                <div class="flex gap-6 text-sm text-zinc-500">
+                    <a href="#" class="hover:text-white transition-colors">Políticas de Privacidade</a>
+                    <a href="#" class="hover:text-white transition-colors">Termos de Uso</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Modal Details Layer -->
+    <div id="details-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center">
+        <div class="modal-bg absolute inset-0 bg-zinc-950/80 backdrop-blur-md opacity-0 transition-opacity duration-300"></div>
+        <div class="modal-panel relative w-full max-w-2xl bg-zinc-900 border border-zinc-800 rounded-3xl overflow-hidden shadow-2xl opacity-0 translate-y-8 scale-95 transition-all duration-300 m-4">
+            <button onclick="closeModal()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-zinc-950/50 hover:bg-zinc-800 flex items-center justify-center text-white backdrop-blur-md transition-colors border border-zinc-800 hover:border-zinc-700">
+                <i class="ph-bold ph-x text-lg"></i>
+            </button>
+            <div class="h-64 w-full relative">
+                <img id="modal-image" src="" class="w-full h-full object-cover" alt="Projeto Detalhe">
+                <div class="absolute inset-0 bg-gradient-to-t from-zinc-900 via-transparent to-transparent"></div>
+            </div>
+            <div class="p-8">
+                <span id="modal-tag" class="text-primary-500 font-semibold text-[10px] uppercase tracking-widest mb-2 block"></span>
+                <h3 id="modal-title" class="text-3xl font-heading font-bold text-white mb-6"></h3>
+                <div id="modal-content" class="text-sm leading-relaxed text-zinc-400">
+                    <!-- Dynamic content gets injected here -->
+                </div>
+                <div class="mt-8 pt-6 border-t border-zinc-800 flex justify-end">
+                    <button onclick="window.location.href='#orcamento'; closeModal();" class="bg-white text-zinc-950 font-bold hover:bg-zinc-200 px-6 py-3 rounded-xl transition-colors text-sm flex items-center gap-2">
+                        Quero um projeto igual
+                        <i class="ph-bold ph-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
